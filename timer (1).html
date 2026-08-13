@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KICA8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjM4IiBmaWxsPSIjMDUwNzBEIi8+CiAgPGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMUEyRSIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjYyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMEU1RkYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgIHN0cm9rZS1kYXNoYXJyYXk9IjM4OS42IiBzdHJva2UtZGFzaG9mZnNldD0iMTA1IiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgOTAgOTApIi8+CiAgPGxpbmUgeDE9IjkwIiB5MT0iOTAiIHgyPSI5MCIgeTI9IjUyIiBzdHJva2U9IiNFOEYxRkYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGxpbmUgeDE9IjkwIiB5MT0iOTAiIHgyPSIxMTgiIHkyPSIxMDIiIHN0cm9rZT0iI0U4RjFGRiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSI2IiBmaWxsPSIjMDBFNUZGIi8+Cjwvc3ZnPgo=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KICA8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjM4IiBmaWxsPSIjMDUwNzBEIi8+CiAgPGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMUEyRSIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjYyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMEU1RkYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgIHN0cm9rZS1kYXNoYXJyYXk9IjM4OS42IiBzdHJva2UtZGFzaG9mZnNldD0iMTA1IiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgOTAgOTApIi8+CiAgPGxpbmUgeDE9IjkwIiB5MT0iOTAiIHgyPSI5MCIgeTI9IjUyIiBzdHJva2U9IiNFOEYxRkYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGxpbmUgeDE9IjkwIiB5MT0iOTAiIHgyPSIxMTgiIHkyPSIxMDIiIHN0cm9rZT0iI0U4RjFGRiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSI2IiBmaWxsPSIjMDBFNUZGIi8+Cjwvc3ZnPgo=">
+<title>CHRONO / ตัวจับเวลา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05070D;
+    --panel:#0C1220;
+    --panel-2:#111A2E;
+    --line:#1D2A46;
+    --cyan:#00E5FF;
+    --violet:#7B5CFF;
+    --amber:#FFB13D;
+    --red:#FF3B5C;
+    --text:#E8F1FF;
+    --muted:#5C7099;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Sarabun',-apple-system,sans-serif;
+    overscroll-behavior:none;
+    user-select:none;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+    overflow-x:hidden;
+    padding:env(safe-area-inset-top,20px) 18px calc(env(safe-area-inset-bottom,20px) + 10px);
+  }
+  #grid{position:fixed; inset:0; z-index:0; opacity:0.5; pointer-events:none;}
+  .wrap{position:relative; z-index:1; width:100%; max-width:420px; display:flex; flex-direction:column; align-items:center;}
+
+  .brand{display:flex; align-items:baseline; gap:8px; margin-top:14px;}
+  .brand .mark{
+    font-family:'Orbitron',sans-serif; font-weight:900; font-size:20px; letter-spacing:0.12em;
+    color:var(--cyan); text-shadow:0 0 14px rgba(0,229,255,0.55);
+  }
+  .brand .sub{font-size:11px; letter-spacing:0.16em; color:var(--muted); text-transform:uppercase;}
+
+  .tabs{
+    display:flex; gap:6px; margin-top:22px; background:var(--panel);
+    border:1px solid var(--line); border-radius:14px; padding:4px; width:100%; max-width:320px;
+  }
+  .tab{flex:1; text-align:center; padding:10px 0; border-radius:11px; font-size:14px; font-weight:600; color:var(--muted); letter-spacing:0.03em;}
+  .tab.active{
+    background:linear-gradient(135deg, rgba(0,229,255,0.16), rgba(123,92,255,0.16));
+    color:var(--text); box-shadow:inset 0 0 0 1px rgba(0,229,255,0.35);
+  }
+
+  .panel{display:none; width:100%; flex-direction:column; align-items:center;}
+  .panel.active{display:flex;}
+
+  .stage{position:relative; width:min(74vw,290px); height:min(74vw,290px); margin:26px auto 6px; flex-shrink:0;}
+  svg{width:100%; height:100%; transform:rotate(-90deg); overflow:visible;}
+  .track{fill:none; stroke:var(--panel-2); stroke-width:12;}
+  .progress{
+    fill:none; stroke:var(--cyan); stroke-width:12; stroke-linecap:round;
+    transition:stroke-dashoffset .3s linear, stroke .4s ease;
+    filter:drop-shadow(0 0 8px rgba(0,229,255,0.65));
+  }
+  .progress.warn{stroke:var(--amber); filter:drop-shadow(0 0 8px rgba(255,177,61,0.65));}
+  .progress.crit{stroke:var(--red); filter:drop-shadow(0 0 10px rgba(255,59,92,0.75));}
+
+  .readout{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;}
+  .digits{
+    font-family:'Orbitron',sans-serif; font-weight:700;
+    font-size:min(13vw,50px); font-variant-numeric:tabular-nums; letter-spacing:0.02em; line-height:1;
+    text-shadow:0 0 18px rgba(0,229,255,0.25);
+  }
+  .digits.sw{font-size:min(11vw,42px);}
+  .millis{font-size:min(5vw,18px); color:var(--muted); font-family:'Orbitron',sans-serif;}
+  .state-label{font-size:11px; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase;}
+
+  .presets{display:flex; gap:8px; margin:16px 0 4px; flex-wrap:wrap; justify-content:center;}
+  .chip{background:var(--panel); border:1px solid var(--line); color:var(--text); padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600;}
+  .chip:active{border-color:var(--cyan); color:var(--cyan);}
+  .chip.save{border-style:dashed; color:var(--muted);}
+
+  .custom{display:flex; align-items:center; gap:10px; margin:14px 0 4px;}
+  .field{display:flex; flex-direction:column; align-items:center; gap:4px;}
+  .field label{font-size:10px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase;}
+  .field input{
+    width:58px; text-align:center; font-size:18px; font-family:'Orbitron',sans-serif;
+    background:var(--panel); border:1px solid var(--line); color:var(--text);
+    border-radius:10px; padding:8px 0; font-weight:700;
+  }
+  .field input:focus{outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,229,255,0.15);}
+  .colon{font-size:18px; color:var(--muted); margin-top:12px;}
+
+  .opts{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; justify-content:center;}
+  .toggle{display:flex; align-items:center; gap:7px; background:var(--panel); border:1px solid var(--line); padding:8px 12px; border-radius:999px; font-size:12px; color:var(--muted);}
+  .toggle .dot{width:8px; height:8px; border-radius:50%; background:var(--muted);}
+  .toggle.on{color:var(--text); border-color:rgba(0,229,255,0.4);}
+  .toggle.on .dot{background:var(--cyan); box-shadow:0 0 6px rgba(0,229,255,0.8);}
+
+  .controls{display:flex; gap:12px; margin-top:22px; width:100%; max-width:340px;}
+  button.ctl{flex:1; border:none; border-radius:16px; padding:15px 0; font-size:15px; font-weight:700; letter-spacing:0.03em; font-family:'Sarabun',sans-serif;}
+  button.primary{background:linear-gradient(135deg,var(--cyan),var(--violet)); color:#031015;}
+  button.primary:active{filter:brightness(0.9);}
+  button.secondary{background:var(--panel); color:var(--text); border:1px solid var(--line);}
+  button.secondary:active{background:var(--panel-2);}
+  button.lap{background:var(--panel-2); color:var(--cyan); border:1px solid rgba(0,229,255,0.35);}
+  button.ctl:disabled{opacity:0.35;}
+
+  .saved{width:100%; max-width:340px; margin-top:18px;}
+  .saved-title{font-size:11px; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;}
+  .saved-list{display:flex; flex-direction:column; gap:6px;}
+  .saved-item{display:flex; justify-content:space-between; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:13px;}
+  .saved-item .name{font-weight:600;}
+  .saved-item .dur{color:var(--muted); font-family:'Orbitron',sans-serif; font-size:12px;}
+  .saved-item .del{color:var(--red); font-size:11px; padding:4px 8px;}
+
+  .laps{width:100%; max-width:340px; margin-top:20px; max-height:220px; overflow-y:auto;}
+  .lap-row{display:flex; justify-content:space-between; padding:10px 14px; border-bottom:1px solid var(--line); font-size:13px; font-family:'Orbitron',sans-serif;}
+  .lap-row .idx{color:var(--muted); font-family:'Sarabun',sans-serif; font-weight:600;}
+  .lap-row.best .time{color:var(--cyan);}
+  .lap-row.worst .time{color:var(--red);}
+
+  .hint{margin-top:22px; font-size:11px; color:var(--muted); text-align:center; max-width:300px; line-height:1.6;}
+
+  @keyframes flashbg{0%,100%{background:var(--bg);} 50%{background:#2A0A12;}}
+  body.alerting{animation:flashbg 0.6s ease-in-out 4;}
+</style>
+</head>
+<body>
+<canvas id="grid"></canvas>
+
+<div class="wrap">
+  <div class="brand"><span class="mark">CHRONO</span><span class="sub">ระบบจับเวลา</span></div>
+
+  <div class="tabs">
+    <div class="tab active" data-mode="timer">นับถอยหลัง</div>
+    <div class="tab" data-mode="stopwatch">จับเวลา</div>
+  </div>
+
+  <!-- TIMER PANEL -->
+  <div class="panel active" id="panel-timer">
+    <div class="stage">
+      <svg viewBox="0 0 200 200">
+        <circle class="track" cx="100" cy="100" r="88"></circle>
+        <circle id="ring" class="progress" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="readout">
+        <div class="digits" id="digits">00:30</div>
+        <div class="state-label" id="stateLabel">พร้อมเริ่ม</div>
+      </div>
+    </div>
+
+    <div class="presets">
+      <button class="chip" data-sec="60">1 นาที</button>
+      <button class="chip" data-sec="180">3 นาที</button>
+      <button class="chip" data-sec="300">5 นาที</button>
+      <button class="chip" data-sec="600">10 นาที</button>
+      <button class="chip save" id="savePreset">+ บันทึกเวลานี้</button>
+    </div>
+
+    <div class="custom">
+      <div class="field"><label>นาที</label><input id="minInput" type="number" inputmode="numeric" min="0" max="99" value="0"></div>
+      <div class="colon">:</div>
+      <div class="field"><label>วินาที</label><input id="secInput" type="number" inputmode="numeric" min="0" max="59" value="30"></div>
+    </div>
+
+    <div class="opts">
+      <div class="toggle on" id="soundToggle"><span class="dot"></span>เสียงแจ้งเตือน</div>
+      <div class="toggle on" id="vibToggle"><span class="dot"></span>สั่น</div>
+      <div class="toggle" id="repeatToggle"><span class="dot"></span>วนซ้ำ</div>
+      <div class="toggle" id="wakeToggle"><span class="dot"></span>หน้าจอไม่ดับ</div>
+    </div>
+
+    <div class="controls">
+      <button class="ctl secondary" id="resetBtn">รีเซ็ต</button>
+      <button class="ctl primary" id="startBtn">เริ่ม</button>
+    </div>
+
+    <div class="saved" id="savedWrap" style="display:none;">
+      <div class="saved-title">เวลาที่บันทึกไว้</div>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+  </div>
+
+  <!-- STOPWATCH PANEL -->
+  <div class="panel" id="panel-stopwatch">
+    <div class="stage">
+      <svg viewBox="0 0 200 200">
+        <circle class="track" cx="100" cy="100" r="88"></circle>
+        <circle id="ringSw" class="progress" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="553"></circle>
+      </svg>
+      <div class="readout">
+        <div class="digits sw" id="digitsSw">00:00</div>
+        <div class="millis" id="millisSw">.00</div>
+        <div class="state-label" id="stateLabelSw">พร้อมเริ่ม</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctl secondary" id="resetSwBtn">รีเซ็ต</button>
+      <button class="ctl lap" id="lapBtn" disabled>บันทึกรอบ</button>
+      <button class="ctl primary" id="startSwBtn">เริ่ม</button>
+    </div>
+
+    <div class="laps" id="lapsWrap"></div>
+  </div>
+
+  <div class="hint">เพิ่มลงหน้าจอโฮมได้: iPhone กด แชร์ → เพิ่มลงในหน้าจอโฮม / Android กดเมนู → เพิ่มไปยังหน้าจอหลัก</div>
+</div>
+
+<script>
+const canvas = document.getElementById('grid');
+const ctx = canvas.getContext('2d');
+function resizeGrid(){
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle = 'rgba(0,229,255,0.05)'; ctx.lineWidth = 1;
+  const step = 34;
+  for(let x=0;x<canvas.width;x+=step){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
+  for(let y=0;y<canvas.height;y+=step){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+}
+resizeGrid();
+window.addEventListener('resize', resizeGrid);
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.mode).classList.add('active');
+  });
+});
+
+let audioCtx = null;
+let wakeLock = null;
+const soundToggle = document.getElementById('soundToggle');
+const vibToggle = document.getElementById('vibToggle');
+const repeatToggle = document.getElementById('repeatToggle');
+const wakeToggle = document.getElementById('wakeToggle');
+
+[soundToggle, vibToggle, repeatToggle, wakeToggle].forEach(el=>{
+  el.addEventListener('click', ()=>{
+    el.classList.toggle('on');
+    if(el === wakeToggle){
+      if(el.classList.contains('on')) requestWakeLock(); else releaseWakeLock();
+    }
+  });
+});
+
+async function requestWakeLock(){
+  try{ if('wakeLock' in navigator){ wakeLock = await navigator.wakeLock.request('screen'); } }catch(e){}
+}
+function releaseWakeLock(){ try{ wakeLock && wakeLock.release(); wakeLock=null; }catch(e){} }
+
+function beep(pattern){
+  if(!soundToggle.classList.contains('on')) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    pattern.forEach((f,i)=>{
+      const t0 = audioCtx.currentTime + i*0.35;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type='sine'; osc.frequency.value=f;
+      gain.gain.setValueAtTime(0.0001,t0);
+      gain.gain.exponentialRampToValueAtTime(0.3,t0+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,t0+0.28);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t0); osc.stop(t0+0.3);
+    });
+  }catch(e){}
+}
+function vibrate(pattern){
+  if(!vibToggle.classList.contains('on')) return;
+  if(navigator.vibrate) navigator.vibrate(pattern);
+}
+
+const ring = document.getElementById('ring');
+const digits = document.getElementById('digits');
+const stateLabel = document.getElementById('stateLabel');
+const startBtn = document.getElementById('startBtn');
+const resetBtn = document.getElementById('resetBtn');
+const minInput = document.getElementById('minInput');
+const secInput = document.getElementById('secInput');
+const savedWrap = document.getElementById('savedWrap');
+const savedList = document.getElementById('savedList');
+const CIRC = 2*Math.PI*88;
+
+let totalSeconds=30, remaining=30, running=false, intervalId=null;
+
+function fmt(n){ return String(n).padStart(2,'0'); }
+
+function renderTimer(){
+  const m=Math.floor(remaining/60), s=remaining%60;
+  digits.textContent = fmt(m)+':'+fmt(s);
+  const frac = totalSeconds>0 ? remaining/totalSeconds : 0;
+  ring.style.strokeDasharray = CIRC;
+  ring.style.strokeDashoffset = CIRC*(1-frac);
+  ring.classList.remove('warn','crit');
+  if(frac<=0.5 && frac>0.15) ring.classList.add('warn');
+  if(frac<=0.15) ring.classList.add('crit');
+}
+
+function setFromInputs(){
+  const m=Math.max(0,Math.min(99,parseInt(minInput.value)||0));
+  const s=Math.max(0,Math.min(59,parseInt(secInput.value)||0));
+  totalSeconds = m*60+s; remaining = totalSeconds;
+  renderTimer();
+}
+
+function tick(){
+  remaining--;
+  if(remaining<=0){ remaining=0; renderTimer(); finishTimer(); return; }
+  renderTimer();
+}
+
+function finishTimer(){
+  clearInterval(intervalId); running=false;
+  stateLabel.textContent='หมดเวลา';
+  beep([880,880,1046]);
+  vibrate([200,100,200,100,300]);
+  document.body.classList.add('alerting');
+  setTimeout(()=>document.body.classList.remove('alerting'), 2500);
+  if(repeatToggle.classList.contains('on')){
+    setTimeout(()=>{ remaining=totalSeconds; renderTimer(); startTimer(); }, 900);
+  }else{
+    startBtn.textContent='เริ่ม'; minInput.disabled=false; secInput.disabled=false;
+  }
+}
+
+function startTimer(){
+  if(remaining<=0) return;
+  running=true; startBtn.textContent='หยุดชั่วคราว';
+  stateLabel.textContent='กำลังนับถอยหลัง';
+  minInput.disabled=true; secInput.disabled=true;
+  intervalId=setInterval(tick,1000);
+  if(wakeToggle.classList.contains('on')) requestWakeLock();
+}
+function pauseTimer(){
+  running=false; startBtn.textContent='เริ่มต่อ'; stateLabel.textContent='หยุดชั่วคราว';
+  clearInterval(intervalId);
+}
+function stopTimer(){
+  running=false; clearInterval(intervalId); startBtn.textContent='เริ่ม';
+  minInput.disabled=false; secInput.disabled=false;
+}
+
+startBtn.addEventListener('click', ()=>{ running?pauseTimer():startTimer(); });
+resetBtn.addEventListener('click', ()=>{ stopTimer(); setFromInputs(); stateLabel.textContent='พร้อมเริ่ม'; });
+
+document.querySelectorAll('#panel-timer .chip:not(.save)').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    stopTimer();
+    const sec=parseInt(chip.dataset.sec);
+    minInput.value=Math.floor(sec/60); secInput.value=sec%60;
+    setFromInputs(); stateLabel.textContent='พร้อมเริ่ม';
+  });
+});
+minInput.addEventListener('change', ()=>{ if(!running){ stopTimer(); setFromInputs(); stateLabel.textContent='พร้อมเริ่ม'; }});
+secInput.addEventListener('change', ()=>{ if(!running){ stopTimer(); setFromInputs(); stateLabel.textContent='พร้อมเริ่ม'; }});
+
+function loadPresets(){
+  let list=[];
+  try{ list=JSON.parse(localStorage.getItem('chrono_presets')||'[]'); }catch(e){}
+  savedList.innerHTML='';
+  if(list.length===0){ savedWrap.style.display='none'; return; }
+  savedWrap.style.display='block';
+  list.forEach((p,idx)=>{
+    const row=document.createElement('div'); row.className='saved-item';
+    const m=Math.floor(p.sec/60), s=p.sec%60;
+    row.innerHTML = '<span class="name">'+p.name+'</span><span class="dur">'+fmt(m)+':'+fmt(s)+'</span><span class="del" data-idx="'+idx+'">ลบ</span>';
+    row.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('del')){
+        list.splice(idx,1); localStorage.setItem('chrono_presets', JSON.stringify(list)); loadPresets();
+        return;
+      }
+      stopTimer(); minInput.value=m; secInput.value=s; setFromInputs(); stateLabel.textContent='พร้อมเริ่ม';
+    });
+    savedList.appendChild(row);
+  });
+}
+document.getElementById('savePreset').addEventListener('click', ()=>{
+  const name = prompt('ตั้งชื่อเวลานี้:', fmt(Math.floor(totalSeconds/60))+':'+fmt(totalSeconds%60));
+  if(!name) return;
+  let list=[];
+  try{ list=JSON.parse(localStorage.getItem('chrono_presets')||'[]'); }catch(e){}
+  list.push({name:name, sec:totalSeconds});
+  localStorage.setItem('chrono_presets', JSON.stringify(list));
+  loadPresets();
+});
+
+setFromInputs();
+loadPresets();
+
+const ringSw = document.getElementById('ringSw');
+const digitsSw = document.getElementById('digitsSw');
+const millisSw = document.getElementById('millisSw');
+const stateLabelSw = document.getElementById('stateLabelSw');
+const startSwBtn = document.getElementById('startSwBtn');
+const resetSwBtn = document.getElementById('resetSwBtn');
+const lapBtn = document.getElementById('lapBtn');
+const lapsWrap = document.getElementById('lapsWrap');
+
+let swRunning=false, swStart=0, swElapsed=0, swRaf=null, laps=[];
+
+function fmtSw(ms){
+  const totalMs=Math.floor(ms);
+  const m=Math.floor(totalMs/60000);
+  const s=Math.floor((totalMs%60000)/1000);
+  const cs=Math.floor((totalMs%1000)/10);
+  return {main:fmt(m)+':'+fmt(s), cs:'.'+fmt(cs)};
+}
+
+function renderSw(){
+  const elapsed = swRunning ? (swElapsed + (performance.now()-swStart)) : swElapsed;
+  const f = fmtSw(elapsed);
+  digitsSw.textContent=f.main; millisSw.textContent=f.cs;
+  const loopMs = 60000;
+  const frac = (elapsed % loopMs)/loopMs;
+  ringSw.style.strokeDasharray = CIRC;
+  ringSw.style.strokeDashoffset = CIRC*(1-frac);
+  if(swRunning) swRaf=requestAnimationFrame(renderSw);
+}
+
+startSwBtn.addEventListener('click', ()=>{
+  if(!swRunning){
+    swRunning=true; swStart=performance.now();
+    startSwBtn.textContent='หยุด'; stateLabelSw.textContent='กำลังจับเวลา';
+    lapBtn.disabled=false;
+    renderSw();
+  }else{
+    swRunning=false; swElapsed += performance.now()-swStart;
+    cancelAnimationFrame(swRaf);
+    startSwBtn.textContent='เริ่มต่อ'; stateLabelSw.textContent='หยุดชั่วคราว';
+  }
+});
+
+resetSwBtn.addEventListener('click', ()=>{
+  swRunning=false; cancelAnimationFrame(swRaf);
+  swElapsed=0; laps=[];
+  startSwBtn.textContent='เริ่ม'; stateLabelSw.textContent='พร้อมเริ่ม';
+  lapBtn.disabled=true;
+  lapsWrap.innerHTML='';
+  renderSw();
+});
+
+lapBtn.addEventListener('click', ()=>{
+  const elapsed = swElapsed + (performance.now()-swStart);
+  laps.push(elapsed);
+  renderLaps();
+});
+
+function renderLaps(){
+  lapsWrap.innerHTML='';
+  if(laps.length===0) return;
+  const diffs = laps.map((t,i)=> i===0 ? t : t-laps[i-1]);
+  const best = Math.min(...diffs), worst = Math.max(...diffs);
+  laps.slice().reverse().forEach((t,revIdx)=>{
+    const i = laps.length-1-revIdx;
+    const diff = diffs[i];
+    const row=document.createElement('div');
+    row.className='lap-row';
+    if(laps.length>1){
+      if(diff===best) row.classList.add('best');
+      if(diff===worst) row.classList.add('worst');
+    }
+    const f=fmtSw(diff);
+    row.innerHTML = '<span class="idx">รอบ '+(i+1)+'</span><span class="time">'+f.main+f.cs+'</span>';
+    lapsWrap.appendChild(row);
+  });
+}
+
+renderSw();
+</script>
+</body>
+</html>
